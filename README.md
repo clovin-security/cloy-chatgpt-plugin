@@ -1,5 +1,7 @@
 # CLOY Security plugin for ChatGPT and Codex
 
+**Source repository:** this repo is the public source of the CLOY Security plugin for ChatGPT and Codex. Build the upload archive with `python3 scripts/package_plugin.py build`; the plugin connects to `https://mcp.clovinsec.com/api/v1/mcp` over OAuth and needs a CLOY account. MIT licensed.
+
 Portable plugin for the hosted CLOY MCP integration, checked against the OpenAI plugin documentation and the MCP specification on 6 November 2026. It is an [Agent Plugins](https://agent-plugins.org/specification) 1.0.0 package: root `plugin.json`, `mcp.json` and `skills/`, with OpenAI listing and review metadata under `extensions.com.openai`. It is not an `ai-plugin.json` manifest, a GPT action or a legacy connector. Agent execution stays in the backend pipeline; this package holds workflow skills and a Streamable HTTP connection. It needs a deployed API and a configured OAuth issuer. The configured production hostname follows the existing integrations, but this package does not establish that the endpoint is deployed.
 
 | Item | Value |
@@ -39,7 +41,7 @@ Validation covers the published portable schemas; the OpenAI directory limits fo
 5. To bind the skills in this package to that registered connection, copy its technical ID (it starts with `plugin_asdk_app`) from the browser URL and give it to `@plugin-creator` in Work mode or `$plugin-creator` in Codex. This repository contains no invented ID. App references (`apps` / `.app.json`) are for local and workspace testing only; OpenAI does not accept them in submitted plugin ZIPs, and `mcp.json` is the connection that travels with the package.
 6. Public distribution uses the **With MCP** submission flow in the [plugin submission portal](https://platform.openai.com/plugins). `SUBMISSION.md` in the source repository lists every field, the tool annotation justifications, reviewer account requirements and open blockers. Publishing to a workspace (Plugins, Personal, Publish) does not publish to the public directory.
 
-The `cloy-plugins` repository root ships `.agents/plugins/marketplace.json` whose local source points at this folder. Add that repository root as a marketplace (`codex plugin marketplace add <repo-root>`), restart the ChatGPT desktop app if it is open, and install `cloy-security` from it. Do not treat the development archive as a published directory entry.
+Install from the published directory entry once it is approved. Until then build the archive with `scripts/package_plugin.py build` and import it in the OpenAI portal; restart the ChatGPT desktop app if it is open, and install `cloy-security` from it. Do not treat the development archive as a published directory entry.
 
 ## Use in Codex
 
