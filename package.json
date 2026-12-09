@@ -1,0 +1,14 @@
+{
+  "name": "cloy-security-chatgpt-plugin",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "python3 scripts/package_plugin.py build",
+    "validate": "python3 scripts/package_plugin.py validate",
+    "test": "python3 -m unittest discover -s tests -v",
+    "sync-catalog": "python3 scripts/package_plugin.py sync-catalog",
+    "docs": "python3 scripts/package_plugin.py docs",
+    "verify-backend": "python3 scripts/package_plugin.py verify-backend"
+  },
+  "license": "MIT"
+}

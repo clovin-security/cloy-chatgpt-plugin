@@ -1,0 +1,1627 @@
+{
+ "source": "api/services/integrations/mcp/catalog/mcpConstants.py",
+ "tools": {
+  "ack_worker_inbox": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": false
+   },
+   "scopes": [
+    "agents:execute"
+   ],
+   "title": "Ack Worker Inbox"
+  },
+  "cancel_pipeline_run": {
+   "annotations": {
+    "destructiveHint": true,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": false
+   },
+   "scopes": [
+    "pipeline:write"
+   ],
+   "title": "Cancel Run"
+  },
+  "create_pipeline_run": {
+   "annotations": {
+    "destructiveHint": true,
+    "idempotentHint": true,
+    "openWorldHint": true,
+    "readOnlyHint": false
+   },
+   "scopes": [
+    "pipeline:write"
+   ],
+   "title": "Start Pipeline Run"
+  },
+  "estimate_security_run_cost": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "billing:read"
+   ],
+   "title": "Estimate Run Cost"
+  },
+  "get_agent_results": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "agents:read"
+   ],
+   "title": "Get Agent Results"
+  },
+  "get_agents": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "agents:read"
+   ],
+   "title": "List Security Agents"
+  },
+  "get_ai_governance_posture": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "gateway:read"
+   ],
+   "title": "Get Ai Governance Posture"
+  },
+  "get_asset_detail": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "assets:read"
+   ],
+   "title": "Get Asset Detail"
+  },
+  "get_assets": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "assets:read"
+   ],
+   "title": "List Assets"
+  },
+  "get_compliance_status": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "compliance:read"
+   ],
+   "title": "Get Compliance Status"
+  },
+  "get_ctem_exposure_receipt": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "exposures:read"
+   ],
+   "title": "Explain CTEM Exposure"
+  },
+  "get_ctem_exposure_trends": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "exposures:read"
+   ],
+   "title": "Get CTEM Exposure Trends"
+  },
+  "get_ctem_remediation_queue": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "exposures:read"
+   ],
+   "title": "Get CTEM Remediation Queue"
+  },
+  "get_data_activity_ledger_status": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "gateway:read"
+   ],
+   "title": "Get Data Activity Ledger Status"
+  },
+  "get_data_exposure_summary": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "gateway:read"
+   ],
+   "title": "Get Data Exposure Summary"
+  },
+  "get_data_label_coverage": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "gateway:read"
+   ],
+   "title": "Get Data Label Coverage"
+  },
+  "get_data_ledger_verification": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "gateway:read"
+   ],
+   "title": "Get Data Ledger Verification"
+  },
+  "get_data_lineage_trace": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "gateway:read"
+   ],
+   "title": "Get Data Lineage Trace"
+  },
+  "get_data_security_journey": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "gateway:read"
+   ],
+   "title": "Get Data Security Journey"
+  },
+  "get_data_security_posture": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "gateway:read"
+   ],
+   "title": "Get Data Security Posture"
+  },
+  "get_data_security_usage": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "gateway:read"
+   ],
+   "title": "Get Data Security Usage"
+  },
+  "get_delegation_explanation": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "identity:read"
+   ],
+   "title": "Explain Agent Delegation"
+  },
+  "get_endpoint_attestation": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "endpoint:read"
+   ],
+   "title": "Get Endpoint Attestation"
+  },
+  "get_endpoint_detail": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "endpoint:read"
+   ],
+   "title": "Get Endpoint Detail"
+  },
+  "get_endpoint_fleet_overview": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "endpoint:read"
+   ],
+   "title": "Get Endpoint Fleet Overview"
+  },
+  "get_endpoint_policy_posture": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "endpoint:read"
+   ],
+   "title": "Get Endpoint Policy Posture"
+  },
+  "get_endpoint_reach_graph": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "endpoint:read"
+   ],
+   "title": "Get Endpoint Reach Graph"
+  },
+  "get_endpoint_remediation_guidance": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "endpoint:read"
+   ],
+   "title": "Get Endpoint Remediation Guidance"
+  },
+  "get_enforcement_status": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "agents:read"
+   ],
+   "title": "Get Enforcement Status"
+  },
+  "get_exercise_cadence": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "gateway:read"
+   ],
+   "title": "Get Recovery Exercise Cadence"
+  },
+  "get_exploitability_summary": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "findings:read"
+   ],
+   "title": "Get Exploitability Summary"
+  },
+  "get_findings": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "findings:read"
+   ],
+   "title": "Get Security Findings"
+  },
+  "get_gateway_usage": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "gateway:read"
+   ],
+   "title": "Get AI Gateway Usage"
+  },
+  "get_governance_control_mappings": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "gateway:read"
+   ],
+   "title": "Get Governance Control Mappings"
+  },
+  "get_governance_data_posture": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "gateway:read"
+   ],
+   "title": "Get Governance Data Posture"
+  },
+  "get_governance_policy_coverage": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "gateway:read"
+   ],
+   "title": "Get Governance Policy Coverage"
+  },
+  "get_governed_agent_trail": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "gateway:read"
+   ],
+   "title": "Get Governed Agent Trail"
+  },
+  "get_identity_lease": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "identity:read"
+   ],
+   "title": "Inspect Identity Lease"
+  },
+  "get_identity_trust_metrics": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "identity:read"
+   ],
+   "title": "Get Identity Trust Metrics"
+  },
+  "get_insurance_attestation_drift": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "insurance:read"
+   ],
+   "title": "Get Insurance Attestation Drift"
+  },
+  "get_insurance_coverage_gaps": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "insurance:read"
+   ],
+   "title": "Get Insurance Coverage Gaps"
+  },
+  "get_insurance_evidence_status": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "insurance:read"
+   ],
+   "title": "Get Insurance Evidence Status"
+  },
+  "get_insurance_incident_clock": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "insurance:read"
+   ],
+   "title": "Get Insurance Incident Clock"
+  },
+  "get_insurance_insurability_score": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "insurance:read"
+   ],
+   "title": "Get Insurance Insurability Score"
+  },
+  "get_insurance_renewal_readiness": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "insurance:read"
+   ],
+   "title": "Get Insurance Renewal Readiness"
+  },
+  "get_insurance_stay_valid_score": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "insurance:read"
+   ],
+   "title": "Get Insurance Stay Valid Score"
+  },
+  "get_insurance_warranty_status": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "insurance:read"
+   ],
+   "title": "Get Insurance Warranty Status"
+  },
+  "get_mcp_capabilities": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "agents:read"
+   ],
+   "title": "Show Account Capabilities"
+  },
+  "get_mcp_drift_signals": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "gateway:read"
+   ],
+   "title": "Get Mcp Drift Signals"
+  },
+  "get_mcp_monitoring": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "pipeline:read",
+    "agents:read",
+    "billing:read"
+   ],
+   "title": "Get Monitoring Snapshot"
+  },
+  "get_mcp_policy_coverage": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "gateway:read"
+   ],
+   "title": "Get Mcp Policy Coverage"
+  },
+  "get_mcp_posture_digest": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "gateway:read"
+   ],
+   "title": "Get Mcp Posture Digest"
+  },
+  "get_mcp_server_detail": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "gateway:read"
+   ],
+   "title": "Get Mcp Server Detail"
+  },
+  "get_mcp_server_registry": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "rasp:read"
+   ],
+   "title": "Get MCP Server Registry"
+  },
+  "get_mcp_shadow_server_calls": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "gateway:read"
+   ],
+   "title": "Get Mcp Shadow Server Calls"
+  },
+  "get_ot_action": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "agents:read"
+   ],
+   "title": "Get Ot Action"
+  },
+  "get_ot_case": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "agents:read"
+   ],
+   "title": "Get Ot Case"
+  },
+  "get_ot_collector_fleet": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "agents:read"
+   ],
+   "title": "Get Ot Collector Fleet"
+  },
+  "get_ot_compliance_evidence": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "agents:read"
+   ],
+   "title": "Get Ot Compliance Evidence"
+  },
+  "get_ot_posture": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "agents:read"
+   ],
+   "title": "Get Ot Posture"
+  },
+  "get_ot_segmentation": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "agents:read"
+   ],
+   "title": "Get Ot Segmentation"
+  },
+  "get_pipeline_metrics": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "pipeline:read"
+   ],
+   "title": "Get Pipeline Metrics"
+  },
+  "get_pipeline_results": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "pipeline:read"
+   ],
+   "title": "Get Run Results"
+  },
+  "get_pipeline_status": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "pipeline:read"
+   ],
+   "title": "Get Run Status"
+  },
+  "get_pipeline_template": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "pipeline:read"
+   ],
+   "title": "Get CI/CD Template"
+  },
+  "get_post_quantum_cbom": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "exposures:read"
+   ],
+   "title": "Get Cryptographic Bill of Materials"
+  },
+  "get_post_quantum_summary": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "exposures:read"
+   ],
+   "title": "Get Post-Quantum Readiness Summary"
+  },
+  "get_rasp_overview": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "rasp:read"
+   ],
+   "title": "Get Runtime Protection Overview"
+  },
+  "get_rasp_threat_response": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "rasp:read"
+   ],
+   "title": "Get Runtime Threat Response"
+  },
+  "get_recovery_readiness": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "gateway:read"
+   ],
+   "title": "Get Recovery Objective Readiness"
+  },
+  "get_remediation_status": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "exposures:read"
+   ],
+   "title": "Get Remediation Status"
+  },
+  "get_report": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "reports:read"
+   ],
+   "title": "Get Security Report"
+  },
+  "get_report_link": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": true,
+    "readOnlyHint": false
+   },
+   "scopes": [
+    "reports:read"
+   ],
+   "title": "Get Report Share Link"
+  },
+  "get_reports": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "reports:read"
+   ],
+   "title": "List Security Reports"
+  },
+  "get_residency_posture": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "gateway:read"
+   ],
+   "title": "Get Residency Posture"
+  },
+  "get_resilience_coverage": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "gateway:read"
+   ],
+   "title": "Get Backup and Recovery Source Coverage"
+  },
+  "get_resilience_framework_evidence": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "gateway:read"
+   ],
+   "title": "Get Regulatory Evidence Availability"
+  },
+  "get_resilience_overview": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "gateway:read"
+   ],
+   "title": "Get Cyber Resilience Overview"
+  },
+  "get_resilience_trend": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "gateway:read"
+   ],
+   "title": "Get Cyber Resilience Posture Trend"
+  },
+  "get_services_agreement_status": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "compliance:read"
+   ],
+   "title": "Get Services Agreement Status"
+  },
+  "get_services_authorization_status": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "compliance:read"
+   ],
+   "title": "Get Services Authorization Status"
+  },
+  "get_services_billing_status": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "compliance:read"
+   ],
+   "title": "Get Services Billing Status"
+  },
+  "get_services_delivery_status": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "compliance:read"
+   ],
+   "title": "Get Services Delivery Status"
+  },
+  "get_services_guest_inventory": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "compliance:read"
+   ],
+   "title": "Get Services Guest Inventory"
+  },
+  "get_services_sla_status": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "compliance:read"
+   ],
+   "title": "Get Services Sla Status"
+  },
+  "get_subscription_status": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "billing:read"
+   ],
+   "title": "Get Subscription Status"
+  },
+  "get_vulnerabilities": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "vulnerabilities:read"
+   ],
+   "title": "Get Vulnerabilities"
+  },
+  "get_vulnerability_detail": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "findings:read"
+   ],
+   "title": "Get Vulnerability Detail"
+  },
+  "get_worker": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "agents:read"
+   ],
+   "title": "Get Worker"
+  },
+  "invoke_worker": {
+   "annotations": {
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": false,
+    "readOnlyHint": false
+   },
+   "scopes": [
+    "agents:execute"
+   ],
+   "title": "Invoke Worker"
+  },
+  "link_vulnerability_ticket": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": false
+   },
+   "scopes": [
+    "findings:write"
+   ],
+   "title": "Link Vulnerability Ticket"
+  },
+  "list_classified_traffic": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "gateway:read"
+   ],
+   "title": "List Classified Traffic"
+  },
+  "list_corrective_actions": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "gateway:read"
+   ],
+   "title": "List Resilience Corrective Actions"
+  },
+  "list_critical_services": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "gateway:read"
+   ],
+   "title": "List Critical Services"
+  },
+  "list_ctem_campaigns": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "exposures:read"
+   ],
+   "title": "List CTEM Campaigns"
+  },
+  "list_delegation_allowlist": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "identity:read"
+   ],
+   "title": "List Delegation Allowlist"
+  },
+  "list_endpoint_findings": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "endpoint:read"
+   ],
+   "title": "List Endpoint Findings"
+  },
+  "list_endpoint_software": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "endpoint:read"
+   ],
+   "title": "List Endpoint Software"
+  },
+  "list_exercise_outcomes": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "gateway:read"
+   ],
+   "title": "List Recovery Exercise Outcomes"
+  },
+  "list_exposures": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "exposures:read"
+   ],
+   "title": "List Exposures"
+  },
+  "list_gateway_events": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "gateway:read"
+   ],
+   "title": "List AI Gateway Events"
+  },
+  "list_governed_agents": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "gateway:read"
+   ],
+   "title": "List Governed Agents"
+  },
+  "list_identity_agents": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "identity:read"
+   ],
+   "title": "List Agent Identities"
+  },
+  "list_identity_leases": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "identity:read"
+   ],
+   "title": "List Identity Leases"
+  },
+  "list_insurance_material_changes": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "insurance:read"
+   ],
+   "title": "List Insurance Material Changes"
+  },
+  "list_insurance_obligations": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "insurance:read"
+   ],
+   "title": "List Insurance Obligations"
+  },
+  "list_insurance_policies": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "insurance:read"
+   ],
+   "title": "List Insurance Policies"
+  },
+  "list_ot_assets": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "agents:read"
+   ],
+   "title": "List Ot Assets"
+  },
+  "list_ot_detections": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "agents:read"
+   ],
+   "title": "List Ot Detections"
+  },
+  "list_ot_exposures": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "agents:read"
+   ],
+   "title": "List Ot Exposures"
+  },
+  "list_pipeline_ingest_formats": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "pipeline:read"
+   ],
+   "title": "List Ingest Formats"
+  },
+  "list_pipeline_runs": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "pipeline:read"
+   ],
+   "title": "List Runs"
+  },
+  "list_pipeline_templates": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "pipeline:read"
+   ],
+   "title": "List CI/CD Templates"
+  },
+  "list_post_quantum_risks": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "exposures:read"
+   ],
+   "title": "List Post-Quantum Risks"
+  },
+  "list_prioritized_vulnerabilities": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "findings:read"
+   ],
+   "title": "List Prioritized Vulnerabilities"
+  },
+  "list_rasp_alerts": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "rasp:read"
+   ],
+   "title": "List Runtime Protection Alerts"
+  },
+  "list_rasp_events": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "rasp:read"
+   ],
+   "title": "List Runtime Protection Events"
+  },
+  "list_rasp_policies": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "rasp:read"
+   ],
+   "title": "List Runtime Protection Policies"
+  },
+  "list_resilience_evidence": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "gateway:read"
+   ],
+   "title": "List Resilience Evidence"
+  },
+  "list_security_personas": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "agents:read"
+   ],
+   "title": "List Security Personas"
+  },
+  "list_services_engagements": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "compliance:read"
+   ],
+   "title": "List Services Engagements"
+  },
+  "list_workers": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "agents:read"
+   ],
+   "title": "List Workers"
+  },
+  "lookup_context": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "assets:read"
+   ],
+   "title": "Look Up Context"
+  },
+  "propose_rasp_policy": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": false
+   },
+   "scopes": [
+    "rasp:write"
+   ],
+   "title": "Draft Runtime Protection Policy"
+  },
+  "provision_channel_thread": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": false
+   },
+   "scopes": [
+    "agents:execute"
+   ],
+   "title": "Provision Channel Thread"
+  },
+  "quarantine_mcp_server": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": false
+   },
+   "scopes": [
+    "rasp:write"
+   ],
+   "title": "Request MCP Server Quarantine"
+  },
+  "read_worker_inbox": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "agents:execute"
+   ],
+   "title": "Read Worker Inbox"
+  },
+  "request_ctem_remediation": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": false
+   },
+   "scopes": [
+    "exposures:write"
+   ],
+   "title": "Request CTEM Remediation Approval"
+  },
+  "revoke_agent_delegation": {
+   "annotations": {
+    "destructiveHint": true,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": false
+   },
+   "scopes": [
+    "identity:write"
+   ],
+   "title": "Revoke Agent Delegation"
+  },
+  "revoke_identity_lease": {
+   "annotations": {
+    "destructiveHint": true,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": false
+   },
+   "scopes": [
+    "identity:write"
+   ],
+   "title": "Revoke Identity Lease"
+  },
+  "run_security_scan": {
+   "annotations": {
+    "destructiveHint": true,
+    "idempotentHint": true,
+    "openWorldHint": true,
+    "readOnlyHint": false
+   },
+   "scopes": [
+    "agents:execute"
+   ],
+   "title": "Start Security Scan"
+  },
+  "simulate_mcp_policy": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "gateway:read"
+   ],
+   "title": "Simulate MCP Tool Policy"
+  },
+  "simulate_rasp_ai_policy": {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "scopes": [
+    "rasp:read"
+   ],
+   "title": "Simulate AI Runtime Policy"
+  },
+  "transition_vulnerability_state": {
+   "annotations": {
+    "destructiveHint": true,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": false
+   },
+   "scopes": [
+    "findings:write"
+   ],
+   "title": "Change Vulnerability State"
+  },
+  "update_rasp_alert_status": {
+   "annotations": {
+    "destructiveHint": true,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": false
+   },
+   "scopes": [
+    "rasp:write"
+   ],
+   "title": "Resolve or Reopen Runtime Alert"
+  }
+ }
+}

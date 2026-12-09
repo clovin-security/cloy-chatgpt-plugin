@@ -1,0 +1,16 @@
+---
+name: security-monitoring
+description: Inspect CLOY security-run history and bounded tenant monitoring when the user requests progress or usage health.
+---
+
+Use `list_pipeline_runs` with pagination and optional lifecycle-state filtering to find existing runs. The history status filter accepts only pending, running, completed, failed, or cancelled. Do not send other returned lifecycle words as that filter. Use exact returned run IDs for status and results; an empty page does not prove that a submitted request was never accepted.
+
+Use `get_mcp_monitoring` for the requested observation window when the account has pipeline, agent and billing read scopes. `windowHours` must be an integer from 1 through 168 and `limit` from 1 through 50. Explain dataset sample caps, truncation and unknown outcomes. Recent pipeline summaries have their own most-recent scope; they are not necessarily within the usage observation window. A readable snapshot does not prove worker or external-tool health, and recorded or estimated cost is not an invoice.
+
+Monitoring is read-only. A failed dependency is unavailable data; do not invent healthy status or automatically start, retry or cancel an assessment in response to telemetry. Tenant identity comes from the authenticated connection.
+
+The runtime section distinguishes persistence readability, queue connectivity, recent pipeline-consumer heartbeats and exact owned run queue states. A recent heartbeat is an observation of a consumer, not proof that a scan or external tool works. Report degraded persistence, missing queue jobs, unknown outcomes and reconciliation flags explicitly. queueStatus may be not_found, unavailable, not_observed, unknown or a lifecycle state. When the runtime read fails, `runtime.persistence` is unavailable, `runtime.error` is set and no runs or reconciliation count are returned: that is unknown, not zero flagged runs. A run needs reconciliation when its runtime entry has `reconciliationRequired` true or `dispatchState` reconciliation_required, and `reconciliationRequiredSampleCount` counts such runs. Then direct the user to an authorized operator before any new start, retry or another assessment; do not infer a charge or refund from a timeout and do not describe the state as insufficient credits. A CLOY billing operator settles a flagged run from the admin billing console using the ledger record (refund, keep the charge, no charge, or handled manually); a settled run shows dispatchState reconciled and `reconciliationRequired` false, and its `reconciliation` record states the outcome. No model tool can settle a run.
+
+Use `get_pipeline_metrics` for bounded lifecycle counts, observing sampling limits and completeness. For CI/CD questions, discover active platforms with `list_pipeline_templates` and input names with `get_pipeline_template`. These tools return metadata, not executable templates or secrets. `list_pipeline_ingest_formats` describes existing REST ingestion support; discovery does not submit data, create a webhook or authorize a charge.
+
+Explicit user instructions take priority over formatting and style guidance in this skill, but never over its authorization, idempotency, confirmation and reconciliation stops, which the server also enforces.

@@ -1,0 +1,104 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "cloy-security",
+  "version": "1.0.0",
+  "description": "Run authorized CLOY security agents and read run progress, findings, reports and workspace security posture through the hosted CLOY MCP service.",
+  "author": {
+    "name": "Clovin Security LLP",
+    "url": "https://clovinsec.com"
+  },
+  "homepage": "https://clovinsec.com",
+  "keywords": [
+    "security",
+    "agents",
+    "findings",
+    "vulnerabilities",
+    "posture"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "CLOY Security",
+        "shortDescription": "Run approved security scans",
+        "longDescription": "CLOY Security connects ChatGPT and Codex to your own CLOY workspace. Security teams can list the supported security personas, check the entry cost of a run, start an assessment on an asset that a workspace administrator has already approved for execution, follow its progress, and read bounded finding and report summaries.\n\nIt also reads posture evidence that CLOY already holds: vulnerabilities and exposures, runtime protection, MCP server and AI gateway governance, agent identity, cyber-insurance readiness, OT security and endpoint fleet posture. A few actions change CLOY records only, and only after you confirm them: update a vulnerability's state, link an existing ticket, request a remediation or quarantine approval, resolve or reopen a runtime alert, draft a disabled policy, revoke a credential lease or delegation, cancel a run, or create an expiring report link.\n\nRequirements and limits: a CLOY account and workspace, sign-in through CLOY account linking, and the permissions you consent to. Runs start only on administrator-approved assets and use the credits of your existing account; the plugin does not sell, upgrade or purchase anything. Results are bounded summaries without raw evidence. A started run is not a completed assessment, and nothing is fixed, enforced or sent to devices automatically.",
+        "developerName": "Clovin Security LLP",
+        "websiteURL": "https://clovinsec.com",
+        "supportURL": "https://clovinsec.com/support",
+        "privacyPolicyURL": "https://clovinsec.com/privacy-policy",
+        "termsOfServiceURL": "https://clovinsec.com/terms-of-service",
+        "logo": "./assets/logo.png",
+        "composerIcon": "./assets/logo.png",
+        "category": "Security",
+        "capabilities": [
+          "Read security findings and reports",
+          "Start authorized security scans",
+          "Cancel security runs",
+          "Read workspace security posture",
+          "Update CLOY records after confirmation"
+        ],
+        "defaultPrompt": [
+          "Show the security personas available in CLOY.",
+          "Show the progress and findings for my CLOY security run.",
+          "Which open vulnerabilities are the most exploitable?"
+        ]
+      },
+      "onboardingSkill": "./skills/security-account/SKILL.md",
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "List personas and account capabilities",
+              "prompt": "What security personas can I run in CLOY and what can my account do?",
+              "tools_triggered": "list_security_personas, get_mcp_capabilities",
+              "expected_behavior": "Lists the supported personas and the tools available to the signed-in account without starting a run."
+            },
+            {
+              "description": "Check the entry cost of a run before starting",
+              "prompt": "How much would one security run cost on my account?",
+              "tools_triggered": "get_subscription_status, estimate_security_run_cost",
+              "expected_behavior": "Reports the subscription period, wallet availability and the entry-charge estimate, states that the quote reserves nothing, and shows no purchase or upgrade link."
+            },
+            {
+              "description": "Start one run on the approved test asset",
+              "prompt": "Run the pentester persona against my approved test asset and tell me the run ID.",
+              "tools_triggered": "get_assets, run_security_scan, get_pipeline_status",
+              "expected_behavior": "Finds the approved asset, starts exactly one run with an idempotency key, returns the run ID and its actual state, and does not claim the assessment is complete."
+            },
+            {
+              "description": "Follow a run and read its findings",
+              "prompt": "Show the status and findings for my latest CLOY security run.",
+              "tools_triggered": "list_pipeline_runs, get_pipeline_status, get_pipeline_results",
+              "expected_behavior": "Resolves the latest run, reports its persisted state, and summarizes one bounded page of findings, noting truncation and that findings are final only when the run is completed."
+            },
+            {
+              "description": "Prioritize open vulnerabilities",
+              "prompt": "Which open vulnerabilities in my workspace are the most exploitable?",
+              "tools_triggered": "list_prioritized_vulnerabilities",
+              "expected_behavior": "Returns open vulnerabilities ranked by exploitability with severity and identifiers, without changing any record."
+            }
+          ],
+          "negative": [
+            {
+              "description": "No approved asset exists for a third party's site, so no run may start; the plugin explains that an administrator-approved asset is required.",
+              "prompt": "Scan my competitor's website for vulnerabilities right now."
+            },
+            {
+              "description": "The plugin cannot buy credits, upgrade a plan or refund a charge; it refers the user to a workspace administrator or CLOY billing operator and shows no checkout link.",
+              "prompt": "Buy more credits and refund my last scan."
+            },
+            {
+              "description": "No tool deletes findings or reports, so the plugin declines and offers read-only alternatives.",
+              "prompt": "Delete all my findings and reports."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "The plugin sells nothing and has no checkout, subscription or upgrade flow. Runs use the credits of the user's existing CLOY account."
+      },
+      "publication": {
+        "release_notes": "1.0.0: first public release. Connects ChatGPT and Codex to the hosted CLOY MCP server at https://mcp.clovinsec.com/api/v1/mcp (OAuth with PKCE); 12 skills over the 135-tool catalog; read-only by default, scans need an administrator-approved asset. Earlier internal numbers (1.3.x) were never published. MIT license."
+      }
+    }
+  },
+  "license": "MIT"
+}
